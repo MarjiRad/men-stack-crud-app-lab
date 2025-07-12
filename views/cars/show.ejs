@@ -1,0 +1,22 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Car Show Page</title>
+  </head>
+  <body>
+      <h1><%= car.name %></h1>
+      <p><strong>Description:</strong> <%= car.description %></p>
+        <% if (car.image) { %>
+          <img src="<%= car.image %>" alt="<%= car.name %>" width="300" />
+        <% } else { %>
+             <p><em>No image available</em></p>
+        <% } %>
+
+        <form action="/cars/<%= car._id %>?_method=DELETE" method="POST">
+         <button type="submit">Delete <%= car.name %></button>
+        </form>
+        <a href="/cars/<%= car._id %>/edit">Edit <%= car.name %></a><br>
+        <a href="/cars">Back to All Cars</a>
+  </body>
+</html>

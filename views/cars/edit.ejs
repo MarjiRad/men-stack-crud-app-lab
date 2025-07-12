@@ -1,0 +1,24 @@
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Car index</title>
+  </head>
+  <body>
+    <h1>Edit <%= car.name %></h1>
+    <form action="/cars/<%= car._id %>?_method=PUT" method="POST">
+       <label for="name">Car Name:</label><br>
+       <input type="text" name="name" id="name"  value="<%= car.name %>" required /><br><br>
+
+       <label for="description">Description:</label><br>
+       <textarea name="description" id="description" value="<%= car.description %>" required></textarea><br><br>
+
+       <label for="image">Image URL:</label><br>
+       <input type="text" name="image" id="image" /><br><br>
+      
+       <button type="submit">Update Car</button>
+    </form>
+    <a href="/cars">Back to Fruits</a>
+  </body>
+</html>
